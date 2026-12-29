@@ -54,8 +54,10 @@ Ini proyek penggemar, tidak terkait dengan JKT48 atau membernya.
 4. Buat personanya di [halaman pembuat persona](https://relrvn.github.io/persona-bot-relrvn/): isi username X member, kirim prompt-nya ke Grok, tempel jawabannya, lalu unduh `persona.md`. Setelah itu ganti `persona.md` yang kosong di folder bot:
 
    ```sh
-   cp ~/storage/downloads/persona.md ~/bot/
+   cp "$(ls -t ~/storage/downloads/persona*.md | head -1)" ~/bot/persona.md
    ```
+
+   Perintah ini mengambil unduhan yang paling baru, jadi tetap benar walaupun namanya `persona (1).md`.
 
 5. Jalankan lagi `sh mulai.sh` dan masukkan nomor **bot**. Di WhatsApp nomor bot, buka **Perangkat tertaut > Tautkan perangkat > Tautkan dengan nomor telepon**, lalu ketik kodenya.
 
@@ -66,12 +68,38 @@ Supaya tidak dimatikan Android, buka pengaturan baterai Termux dan pilih "Tidak 
 ## Pasang di server atau PC
 
 ```sh
+git clone https://github.com/relrvn/bot-wa-ai-relrvn
+cd bot-wa-ai-relrvn
 npm ci --omit=dev
 cp .env.example .env    # lalu isi
 npm start
 ```
 
 Sebelum `npm start`, isi juga `persona.md` dengan hasil dari [halaman pembuat persona](https://relrvn.github.io/persona-bot-relrvn/).
+
+## Mematikan, menyalakan lagi, dan update
+
+- **Mematikan:** tekan Ctrl+C di terminal.
+- **Menyalakan lagi:** `cd ~/bot` lalu `sh mulai.sh`. Di PC: `npm start`. Tidak perlu pairing ulang.
+- **Update ke versi baru:** matikan bot, jalankan perintah ini di folder bot, lalu nyalakan lagi. Pengaturan, persona, dan ingatan tidak hilang.
+
+  ```sh
+  git pull
+  npm ci --omit=dev
+  ```
+
+## Pengaturan
+
+Semuanya ada di `.env`. Setelah mengubahnya, matikan dan nyalakan lagi botnya.
+
+| Pengaturan | Fungsi |
+|---|---|
+| `GEMINI_API_KEY` | Wajib. API key dari Google AI Studio |
+| `NOMOR_KAMU` | Wajib. Nomormu sendiri, satu-satunya yang dibalas bot |
+| `NAMA_KAMU` | Nama panggilanmu, boleh kosong |
+| `CHAT_DULUAN` | `ya` atau `tidak`. Bot menyapa pagi dan chat iseng 2-4 kali sehari |
+| `ZONA_WAKTU` | WIB `Asia/Jakarta`, WITA `Asia/Makassar`, WIT `Asia/Jayapura` |
+| `GEMINI_MODEL` | Boleh kosong. Isi kalau mau memilih model Gemini sendiri |
 
 ## Mengubah kepribadian
 
