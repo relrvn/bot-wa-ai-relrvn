@@ -1,0 +1,6 @@
+node_modules/
+
+# Rahasia dan data pribadi, jangan pernah diunggah
+.env
+sesi/
+data/
