@@ -129,7 +129,7 @@ async function connect() {
     socket.ev.on("messages.upsert", ({ messages, type }) => {
         // Pesan beruntun bisa datang sekaligus dalam satu event
         for (const message of messages) {
-            handleMessage(bot, message, type, (lid) => socket.signalRepository.lidMapping.getPNForLID(lid))
+            handleMessage(bot, message, type, () => socket.signalRepository.lidMapping.getLIDForPN(`${config.owner}@s.whatsapp.net`))
                 .catch((err) => console.error("[pesan]", err.message))
         }
     })

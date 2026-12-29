@@ -27,7 +27,8 @@ process.env.TZ = process.env.ZONA_WAKTU?.trim() || "Asia/Jakarta"
 function check() {
     const problems = []
     if (!process.env.GEMINI_API_KEY?.trim()) problems.push("GEMINI_API_KEY belum diisi")
-    if (!/^\d{9,15}$/.test(config.owner)) problems.push("NOMOR_KAMU belum diisi atau salah")
+    if (/@lid/.test(process.env.NOMOR_KAMU)) problems.push("NOMOR_KAMU diisi nomor HP biasa, bukan ID yang berakhiran @lid")
+    else if (!/^\d{9,15}$/.test(config.owner)) problems.push("NOMOR_KAMU belum diisi atau salah")
     let persona = ""
     try {
         persona = fs.readFileSync(path.join(__dirname, "persona.md"), "utf8")

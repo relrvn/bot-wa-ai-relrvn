@@ -2,12 +2,15 @@
 const { config } = require("./config")
 const { chatWithOwner, showMemory, forget } = require("./chat")
 
+const userOf = (id) => id.split("@")[0].split(":")[0]
+
 // WhatsApp memakai dua macam ID: nomor HP (@s.whatsapp.net) dan ID acak (@lid).
-// Kalau yang datang ID acak, nomornya ada di remoteJidAlt atau di catatan sesi
-async function isOwner(key, findNumber) {
-    let ids = [key.remoteJid, key.remoteJidAlt]
-    if (!ids.some((id) => id?.endsWith("@s.whatsapp.net"))) ids = [await findNumber(key.remoteJid)]
-    return ids.some((id) => id?.endsWith("@s.whatsapp.net") && id.split("@")[0].split(":")[0] === config.owner)
+// Kalau yang datang ID acak, nomornya biasanya ikut di remoteJidAlt. Kalau tidak, cocokkan dengan ID acak milik NOMOR_KAMU
+async function isOwner(key, findOwnerLid) {
+    const number = [key.remoteJid, key.remoteJidAlt].find((id) => id?.endsWith("@s.whatsapp.net"))
+    if (number) return userOf(number) === config.owner
+    const lid = await findOwnerLid()
+    return Boolean(lid) && userOf(lid) === userOf(key.remoteJid)
 }
 
 function duration(seconds) {
@@ -22,7 +25,7 @@ function statusText() {
 }
 
 // type selain "notify" = pesan lama yang baru masuk setelah tersambung lagi
-async function handleMessage(bot, { key, message }, type, findNumber) {
+async function handleMessage(bot, { key, message }, type, findOwnerLid) {
     const jid = key.remoteJid
     if (!message || key.fromMe || type !== "notify") return
     if (!jid?.endsWith("@s.whatsapp.net") && !jid?.endsWith("@lid")) return // grup, status, dan channel
@@ -32,7 +35,7 @@ async function handleMessage(bot, { key, message }, type, findNumber) {
     const text = (content.conversation || content.extendedTextMessage?.text || "").trim()
     if (!text) return
 
-    if (!(await isOwner(key, findNumber))) {
+    if (!(await isOwner(key, findOwnerLid))) {
         console.log("[bot] Ada pesan dari nomor lain, tidak dibalas. Kalau itu kamu, periksa NOMOR_KAMU di .env")
         return
     }

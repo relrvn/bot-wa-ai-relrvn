@@ -8,10 +8,24 @@ Ini proyek penggemar, tidak terkait dengan JKT48 atau membernya.
 - Semuanya bisa diedit sendiri di satu file teks, `persona.md`
 - Ingat obrolan lama, walaupun bot dinyalakan ulang
 - Bisa ngechat duluan: selamat pagi dan chat iseng
-- Cuma membalas nomormu sendiri
+- **Cuma membalas satu nomor, yaitu nomormu sendiri** yang diisi di `.env`
 - Dijaga watchdog, jadi menyala lagi sendiri kalau mati atau macet
 
 **`persona.md` di sini sengaja kosong.** Buat dulu isinya di [halaman pembuat persona](https://relrvn.github.io/persona-bot-relrvn/) ([kodenya di persona-bot](https://github.com/relrvn/persona-bot-relrvn)). Bot tidak akan menyala sebelum file itu diisi.
+
+## Bot ini cuma membalas nomormu sendiri
+
+Bot hanya melayani **satu nomor**, yaitu yang kamu isi di `NOMOR_KAMU` di file `.env`:
+
+```sh
+NOMOR_KAMU=6281234567890
+```
+
+- Isi dengan **nomor WhatsApp-mu sendiri**, yang kamu pakai untuk chat ke bot. **Bukan nomor botnya.**
+- Pakai nomor HP biasa. `0812...` dan `+62 812...` juga boleh, tapi jangan ID yang berakhiran `@lid`.
+- Chat dari nomor lain dan semua grup **diabaikan**, termasuk perintah seperti `!status`. Jadi orang lain tidak bisa memakai botmu atau melihat ingatannya.
+- Kalau `NOMOR_KAMU` kosong, bot tidak mau menyala.
+- Ganti nomor? Ubah `NOMOR_KAMU`, lalu matikan dan nyalakan lagi botnya. Ingatan bot tetap ada, jadi kirim `!lupa` dulu kalau nomor barunya dipakai orang lain.
 
 ## Baca dulu
 
@@ -45,7 +59,7 @@ Ini proyek penggemar, tidak terkait dengan JKT48 atau membernya.
    sh mulai.sh
    ```
 
-3. Isi `GEMINI_API_KEY` dan `NOMOR_KAMU`, lalu simpan dengan Ctrl+O, Enter, Ctrl+X:
+3. Isi `GEMINI_API_KEY` dan `NOMOR_KAMU` (nomormu sendiri, bukan nomor bot), lalu simpan dengan Ctrl+O, Enter, Ctrl+X:
 
    ```sh
    nano .env
@@ -136,7 +150,7 @@ echo 'sh ~/bot/mulai.sh' > ~/.termux/boot/bot.sh
 
 | Masalah | Coba ini |
 |---|---|
-| Bot tidak membalas | Cocokkan `NOMOR_KAMU` dengan nomor yang kamu pakai untuk chat |
+| Bot tidak membalas | Cocokkan `NOMOR_KAMU` dengan nomor yang kamu pakai untuk chat. Isi nomor HP biasa, bukan ID yang berakhiran `@lid` |
 | "kuotanya lagi habis" | Kuota gratis Gemini habis. Reset tiap tengah malam waktu Pasifik (14.00 atau 15.00 WIB) |
 | "lagi ada gangguan" | Server Gemini penuh atau API key salah. Lihat pesan di terminal |
 | "Sesi ini sedang dipakai di tempat lain" | Ada dua bot dengan sesi yang sama. Matikan salah satu |
